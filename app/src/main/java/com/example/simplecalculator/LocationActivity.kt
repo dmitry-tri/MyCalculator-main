@@ -16,12 +16,24 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.gson.Gson
+import com.google.gson.JsonArray
 import com.google.gson.JsonObject
+import com.google.gson.reflect.TypeToken
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
+
+data class LocationData(
+    val latitude: Double,
+    val longitude: Double,
+    val altitude: Double?,
+    val time: Long,
+    val provider: String,
+    val accuracy: Float
+)
 
 class LocationActivity : AppCompatActivity(), LocationListener {
 
@@ -84,7 +96,6 @@ class LocationActivity : AppCompatActivity(), LocationListener {
         if (checkPermissions()) {
             if (isLocationEnabled()) {
                 try {
-                    // Получаем последнее известное местоположение от GPS провайдера
                     if (ActivityCompat.checkSelfPermission(
                             this,
                             Manifest.permission.ACCESS_FINE_LOCATION
@@ -95,7 +106,6 @@ class LocationActivity : AppCompatActivity(), LocationListener {
                             updateLocationUI(lastKnownLocation)
                             saveLocationToFile(lastKnownLocation)
                         } else {
-                            // Если GPS нет, пробуем сетевой провайдер
                             val networkLocation = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
                             if (networkLocation != null) {
                                 updateLocationUI(networkLocation)
@@ -127,11 +137,10 @@ class LocationActivity : AppCompatActivity(), LocationListener {
                             Manifest.permission.ACCESS_FINE_LOCATION
                         ) == PackageManager.PERMISSION_GRANTED
                     ) {
-                        // Запрашиваем обновления местоположения каждые 10 секунд или при перемещении на 10 метров
                         locationManager.requestLocationUpdates(
                             LocationManager.GPS_PROVIDER,
-                            10000L, // 10 seconds
-                            10f,    // 10 meters
+                            10000L,
+                            10f,
                             this
                         )
                         Toast.makeText(this, "Location updates started", Toast.LENGTH_SHORT).show()
@@ -161,7 +170,7 @@ class LocationActivity : AppCompatActivity(), LocationListener {
         tvLat.text = "Latitude: ${location.latitude}"
         tvLon.text = "Longitude: ${location.longitude}"
         tvAlt.text = "Altitude: ${if (location.hasAltitude()) location.altitude else "N/A"}"
-        
+
         val timeFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
         val timeString = timeFormat.format(Date(location.time))
         tvTime.text = "Time: $timeString"
@@ -177,19 +186,33 @@ class LocationActivity : AppCompatActivity(), LocationListener {
                 addProperty("provider", location.provider)
                 addProperty("accuracy", location.accuracy)
             }
-
-            val jsonString = gson.toJson(locationData)
-            val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-            
-            // Сохраняем во внутреннее хранилище приложения
-            val file = File(filesDir, "location_$timeStamp.json")
+            val existingLocations = loadExistingLocations()
+            existingLocations.add(locationData)
+            val jsonString = gson.toJson(existingLocations)
+            val file = File(filesDir, "location_data.json")
             FileOutputStream(file).use { fos ->
                 fos.write(jsonString.toByteArray())
             }
-
-            Toast.makeText(this, "Location saved to file", Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             Toast.makeText(this, "Error saving location: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun loadExistingLocations(): JsonArray {
+        return try {
+            val file = File(filesDir, "location_data.json")
+            if (file.exists()) {
+                val jsonString = file.readText()
+                if (jsonString.isNotBlank()) {
+                    gson.fromJson(jsonString, JsonArray::class.java)
+                } else {
+                    JsonArray()
+                }
+            } else {
+                JsonArray()
+            }
+        } catch (e: Exception) {
+            JsonArray()
         }
     }
 
@@ -225,11 +248,10 @@ class LocationActivity : AppCompatActivity(), LocationListener {
     }
 
     private fun isLocationEnabled(): Boolean {
-        return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) || 
-               locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+        return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
+                locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
     }
 
-    // Другие обязательные методы LocationListener
     override fun onProviderEnabled(provider: String) {
         Toast.makeText(this, "Provider enabled: $provider", Toast.LENGTH_SHORT).show()
     }
