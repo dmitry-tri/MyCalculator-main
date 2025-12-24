@@ -2,12 +2,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Добавляем разрешение для сети -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Остальные разрешения остаются -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -19,6 +23,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Simplecalculator"
         tools:targetApi="31">
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -33,6 +38,11 @@
             android:exported="false" />
         <activity android:name=".LocationActivity" />
         <activity android:name=".TelephonyActivity" />
+
+        <!-- Новые Activity для ZMQ -->
+        <activity android:name=".ZmqActivity" />
+        <activity android:name=".InternalZmqActivity" />
+        <activity android:name=".ExternalZmqClientActivity" />
 
     </application>
 

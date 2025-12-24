@@ -20,12 +20,19 @@
         android:layout_margin="16dp"
         android:text="Open Location"/>
 
-    <!-- Новая кнопка для информации о сетях -->
     <Button
         android:id="@+id/btn_go_to_telephony"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:text="Open Network Info"/>
+        android:text="Network Info"/>
+
+    <!-- Новая кнопка для ZMQ -->
+    <Button
+        android:id="@+id/btn_go_to_zmq"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="ZMQ Sockets"/>
 
 </LinearLayout>

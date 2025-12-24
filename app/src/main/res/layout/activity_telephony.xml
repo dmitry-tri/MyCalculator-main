@@ -1,30 +1,30 @@
-xml version=1.0 encoding=utf-8
-ScrollView xmlnsandroid=httpschemas.android.comapkresandroid
-    androidlayout_width=match_parent
-    androidlayout_height=match_parent
-    androidpadding=16dp
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
 
-    LinearLayout
-        androidlayout_width=match_parent
-        androidlayout_height=wrap_content
-        androidorientation=vertical
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        Button
-            androidid=@+idbtn_get_cell_info
-            androidlayout_width=match_parent
-            androidlayout_height=wrap_content
-            androidlayout_marginBottom=16dp
-            androidtext=Get Cell Info
+        <Button
+            android:id="@+id/btn_get_cell_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Get Cell Info"/>
 
-        TextView
-            androidid=@+idtv_cell_info
-            androidlayout_width=match_parent
-            androidlayout_height=wrap_content
-            androidtext=Cell information will appear here
-            androidtextSize=12sp
-            androidtypeface=monospace
-            androidmaxLines=100
-            androidscrollbars=vertical
+        <TextView
+            android:id="@+id/tv_cell_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cell information will appear here"
+            android:textSize="12sp"
+            android:typeface="monospace"
+            android:maxLines="100"
+            android:scrollbars="vertical"/>
 
-    LinearLayout
-ScrollView
+    </LinearLayout>
+</ScrollView>

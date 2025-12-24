@@ -100,7 +100,6 @@ class TelephonyActivity : AppCompatActivity() {
 
                     // CellIdentityLte
                     stringBuilder.append("CellIdentityLte:\n")
-                    stringBuilder.append("  Band: ${cellIdentity.bands?.joinToString()}\n")
                     stringBuilder.append("  CellIdentity: ${cellIdentity.ci}\n")
                     stringBuilder.append("  EARFCN: ${cellIdentity.earfcn}\n")
                     stringBuilder.append("  MCC: ${cellIdentity.mccString}\n")
@@ -108,16 +107,24 @@ class TelephonyActivity : AppCompatActivity() {
                     stringBuilder.append("  PCI: ${cellIdentity.pci}\n")
                     stringBuilder.append("  TAC: ${cellIdentity.tac}\n")
 
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        stringBuilder.append("  Band: ${cellIdentity.bands?.joinToString()}\n")
+                    }
+
                     // CellSignalStrengthLte
                     stringBuilder.append("CellSignalStrengthLte:\n")
                     stringBuilder.append("  ASU Level: ${cellSignalStrength.asuLevel}\n")
-                    stringBuilder.append("  CQI: ${cellSignalStrength.cqi}\n")
                     stringBuilder.append("  RSRP: ${cellSignalStrength.rsrp} dBm\n")
                     stringBuilder.append("  RSRQ: ${cellSignalStrength.rsrq} dB\n")
                     stringBuilder.append("  RSSI: ${cellSignalStrength.rssi} dBm\n")
                     stringBuilder.append("  RSSNR: ${cellSignalStrength.rssnr} dB\n")
+
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         stringBuilder.append("  Timing Advance: ${cellSignalStrength.timingAdvance}\n")
+                    }
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        stringBuilder.append("  CQI: ${cellSignalStrength.cqi}\n")
                     }
                 }
 
@@ -134,6 +141,7 @@ class TelephonyActivity : AppCompatActivity() {
                     stringBuilder.append("  LAC: ${cellIdentity.lac}\n")
                     stringBuilder.append("  MCC: ${cellIdentity.mccString}\n")
                     stringBuilder.append("  MNC: ${cellIdentity.mncString}\n")
+
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         stringBuilder.append("  PSC: ${cellIdentity.psc}\n")
                     }
@@ -141,7 +149,7 @@ class TelephonyActivity : AppCompatActivity() {
                     // CellSignalStrengthGsm
                     stringBuilder.append("CellSignalStrengthGsm:\n")
                     stringBuilder.append("  Dbm: ${cellSignalStrength.dbm} dBm\n")
-                    stringBuilder.append("  RSSI: ${cellSignalStrength.rssi}\n")
+
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         stringBuilder.append("  Timing Advance: ${cellSignalStrength.timingAdvance}\n")
                     }
@@ -162,30 +170,9 @@ class TelephonyActivity : AppCompatActivity() {
                 }
 
                 else -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && cellInfo is CellInfoNr) {
-                        stringBuilder.append("\n=== NR (5G) Cell Info ===\n")
-                        val cellIdentity = cellInfo.cellIdentity
-                        val cellSignalStrength = cellInfo.cellSignalStrength
-
-                        // CellIdentityNr
-                        stringBuilder.append("CellIdentityNr:\n")
-                        stringBuilder.append("  Band: ${cellIdentity.bands?.joinToString()}\n")
-                        stringBuilder.append("  NCI: ${cellIdentity.nci}\n")
-                        stringBuilder.append("  PCI: ${cellIdentity.pci}\n")
-                        stringBuilder.append("  NRARFCN: ${cellIdentity.nrarfcn}\n")
-                        stringBuilder.append("  TAC: ${cellIdentity.tac}\n")
-                        stringBuilder.append("  MCC: ${cellIdentity.mccString}\n")
-                        stringBuilder.append("  MNC: ${cellIdentity.mncString}\n")
-
-                        // CellSignalStrengthNr
-                        stringBuilder.append("CellSignalStrengthNr:\n")
-                        stringBuilder.append("  SS-RSRP: ${cellSignalStrength.ssRsrp} dBm\n")
-                        stringBuilder.append("  SS-RSRQ: ${cellSignalStrength.ssRsrq} dB\n")
-                        stringBuilder.append("  SS-SINR: ${cellSignalStrength.ssSinr} dB\n")
-                        stringBuilder.append("  Timing Advance: ${cellSignalStrength.timingAdvance}\n")
-                    } else {
-                        stringBuilder.append("\n=== Unknown Cell Type: ${cellInfo::class.simpleName} ===\n")
-                    }
+                    // Упрощенная обработка 5G и других типов
+                    stringBuilder.append("\n=== Other Cell Type: ${cellInfo::class.simpleName} ===\n")
+                    stringBuilder.append("Raw info: ${cellInfo.toString()}\n")
                 }
             }
             stringBuilder.append("\n")
