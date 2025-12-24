@@ -1,16 +1,30 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp">
+xml version=1.0 encoding=utf-8
+ScrollView xmlnsandroid=httpschemas.android.comapkresandroid
+    androidlayout_width=match_parent
+    androidlayout_height=match_parent
+    androidpadding=16dp
 
-    <TextView
-        android:id="@+id/tv_telephony_info"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Loading telephony information..."
-        android:textSize="12sp"
-        android:fontFamily="monospace"
-        android:textIsSelectable="true" />
+    LinearLayout
+        androidlayout_width=match_parent
+        androidlayout_height=wrap_content
+        androidorientation=vertical
 
-</ScrollView>
+        Button
+            androidid=@+idbtn_get_cell_info
+            androidlayout_width=match_parent
+            androidlayout_height=wrap_content
+            androidlayout_marginBottom=16dp
+            androidtext=Get Cell Info
+
+        TextView
+            androidid=@+idtv_cell_info
+            androidlayout_width=match_parent
+            androidlayout_height=wrap_content
+            androidtext=Cell information will appear here
+            androidtextSize=12sp
+            androidtypeface=monospace
+            androidmaxLines=100
+            androidscrollbars=vertical
+
+    LinearLayout
+ScrollView
